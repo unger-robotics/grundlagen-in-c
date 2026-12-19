@@ -24,6 +24,8 @@ make run-array       # ein Beispiel bauen und ausführen (Muster: run-<name>)
 make debug-array     # Beispiel unter lldb ausführen, Auto-Backtrace bei Absturz
 ./bin/zeiger         # gebautes Programm direkt starten
 make test            # Selbsttests bauen + ausführen (Exit != 0 = fehlgeschlagen)
+make vergleich       # Ausgaben gegen tests/erwartet/<name>.txt prüfen (Soll-Ist)
+make erwartet-rekursion  # Soll-Datei für ein Beispiel (neu) schreiben -- danach von Hand prüfen
 make clean           # bin/ entfernen
 ```
 
@@ -37,6 +39,7 @@ make clean && make SANITIZE=address,undefined test   # Selbsttests unter ASan/UB
 - Das Makefile ermittelt das macOS-SDK via `xcrun --show-sdk-path` und gibt es als `-isysroot` mit — nötig, falls `CC`/`CXX` auf das rohe `clang`-Binary zeigen (findet sonst `stdio.h` nicht).
 - **Nur C-Programme** linken `src/funktionen.c` mit; C++-Programme sind eigenständig.
 - Es gibt **kein Testframework**, aber einen einfachen `make test`-Lauf. Selbsttests sind `src/c/test-*.c` (aktuell `test-bibliothek.c` = Bibliothekslogik, `test-speicher.c` = malloc/realloc/free + Liste + Puffer, sinnvoll unter `SANITIZE`). Konvention pro Testdatei: ein `static void pruefe(name, erwartet, erhalten)`-Helfer, der Fehler zählt; `main` gibt am Ende `return fehler != 0` zurück (Exit 0 = alle bestanden). Zusätzlich prüfen sich manche Beispiele selbst (z. B. `src/cpp/class-person-v02.cpp` vergleicht seine Ausgabe mit einem Erwartungs-String, sonst `return 1`).
+- **Soll-Ist-Vergleich:** `make vergleich` läuft auch in der CI. Wer die Ausgabe eines Beispiels ändert, schreibt die Soll-Datei mit `make erwartet-<name>` neu und prüft den Inhalt. Ein neues Beispiel mit fester Ausgabe bekommt eine Soll-Datei; Programme mit Adressen, Zeit oder Zufall (`array`, `zeiger`) bleiben ohne.
 - **Achtung:** Die von `make test` ausgeführte Liste `TESTBINS` im `Makefile` wird — anders als die auto-erkannten Quellen — **von Hand** gepflegt. Eine neue `test-*.c` baut zwar automatisch mit, läuft aber erst bei `make test` mit, wenn sie dort eingetragen ist.
 
 ## Die "Bibliothek"

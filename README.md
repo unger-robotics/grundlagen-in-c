@@ -101,7 +101,7 @@ C wird mit `-std=c23`, C++ mit `-std=c++23` übersetzt (im `Makefile` anpassbar)
 
 Bei jedem Push und Pull Request auf `main` läuft der Workflow
 [`.github/workflows/build.yml`](.github/workflows/build.yml). Den Status zeigt das Badge
-oben. Geprüft werden drei Dinge:
+oben. Geprüft werden vier Dinge:
 
 1. **Stil (clang-format)** – auf einem Linux-Runner prüft `clang-format --dry-run --Werror`
    alle Quellen gegen [`.clang-format`](.clang-format) (2 Leerzeichen, keine Tabs, …); jede
@@ -111,6 +111,8 @@ oben. Geprüft werden drei Dinge:
    lässt die CI fehlschlagen.
 3. **Ausführung** – jedes gebaute Programm wird gestartet; ein Exit-Code ≠ 0 (Absturz
    oder fehlgeschlagener Selbsttest, z. B. `class-person-v02`) lässt die CI fehlschlagen.
+4. **Soll-Ist-Vergleich** – `make vergleich` prüft die Ausgabe der Beispiele ohne Selbsttest
+   gegen `tests/erwartet/` (siehe unten).
 
 Lokal identisch nachstellbar:
 
@@ -119,11 +121,16 @@ clang-format --dry-run --Werror $(find src include -name '*.c' -o -name '*.cpp' 
 clang-format -i $(find src include -name '*.c' -o -name '*.cpp' -o -name '*.h')                  # … oder gleich formatieren
 make EXTRA_WARN=-Werror                                          # warnungsfrei bauen (wie in der CI)
 for p in bin/*; do [ -f "$p" ] && [ -x "$p" ] && "$p" </dev/null; done   # alle ausführen
+make vergleich                                                   # Soll-Ist-Vergleich der Ausgaben
 ```
 
 Geprüft werden damit Übersetzbarkeit, Warnungsfreiheit und Absturzfreiheit. **Logik-**
-**fehler** in Programmen *ohne* Selbsttest erkennt die CI nicht – dafür müsste ein Programm
-seine Ausgabe gegen einen Erwartungswert prüfen (wie `class-person-v02`).
+**fehler** in Programmen *ohne* Selbsttest fängt der Soll-Ist-Vergleich: `make vergleich`
+startet jedes Programm mit einer Datei `tests/erwartet/<name>.txt` in einem leeren
+Temp-Ordner und vergleicht seine Ausgabe Byte für Byte damit (26 Programme). `array` und
+`zeiger` geben Speicheradressen aus, die sich bei jedem Lauf ändern, und haben deshalb keine
+Soll-Datei. Für ein neues Beispiel schreibt `make erwartet-<name>` die Soll-Datei; ihren
+Inhalt vor dem Commit von Hand prüfen, sonst wird ein Fehler zum Soll.
 
 ## Git / Repository
 

@@ -1,0 +1,7 @@
+Ampel-Werte: ROT=0 GELB=1 GRUEN=2
+Ampel 0 ist rot
+Ampel 1 ist gelb
+Ampel 2 ist gruen
+
+Wochentag MI hat den Wert 3
+Wochenende: SA=6, SO=7

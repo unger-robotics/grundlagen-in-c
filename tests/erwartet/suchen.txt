@@ -1,0 +1,3 @@
+lineare Suche nach 7: Index 3
+binaere Suche nach 7: Index 3
+binaere Suche nach 8: Index -1 (-1 = nicht gefunden)

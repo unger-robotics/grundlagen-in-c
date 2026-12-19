@@ -1,0 +1,5 @@
+Fakultaet von 5:
+  rekursiv      = 120
+  iterativ      = 120
+  fac() aus Bib = 120
+Fibonacci 0..9: 0 1 1 2 3 5 8 13 21 34 

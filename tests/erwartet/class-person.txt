@@ -1,0 +1,2 @@
+Name: wolf - Nummer: 123456789 - Anzahl: 10
+Name: sussi - Nummer: 987654321 - Anzahl: 5

@@ -1,0 +1,5 @@
+3 + 4 = 7
+3 * 4 = 12
+rechne(6, 2) mit '+' = 8
+rechne(6, 2) mit '-' = 4
+rechne(6, 2) mit '*' = 12

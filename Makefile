@@ -73,7 +73,31 @@ test: $(TESTBINS)
 	@for t in $(TESTBINS); do echo "== $$t =="; "./$$t" || exit 1; done
 	@echo "Alle Selbsttests bestanden."
 
+# Soll-Ist-Vergleich fuer Beispiele ohne Selbsttest: jedes Programm mit einer
+# Datei tests/erwartet/<name>.txt laeuft in einem leeren Temp-Ordner (stdin
+# /dev/null); seine Ausgabe auf stdout muss der Datei Byte fuer Byte gleichen.
+# Ohne Soll-Datei bleiben Programme mit wechselnder Ausgabe (Adressen: array, zeiger).
+# Neue Soll-Datei: make erwartet-<name>, danach die Datei von Hand pruefen.
+ERWARTET      := $(wildcard tests/erwartet/*.txt)
+VERGLEICHBINS := $(patsubst tests/erwartet/%.txt,bin/%,$(ERWARTET))
+vergleich: $(VERGLEICHBINS)
+	@tmp=$$(mktemp -d); fehler=0; \
+	for e in $(ERWARTET); do \
+	  n=$$(basename "$$e" .txt); \
+	  if (cd "$$tmp" && "$(CURDIR)/bin/$$n" </dev/null >"$$n.ist") \
+	     && diff -u "$$e" "$$tmp/$$n.ist"; then echo "ok    $$n"; \
+	  else echo "FEHLER $$n"; fehler=1; fi; \
+	done; rm -rf "$$tmp"; \
+	if [ $$fehler -ne 0 ]; then echo "Soll-Ist-Vergleich fehlgeschlagen."; exit 1; fi; \
+	echo "Soll-Ist-Vergleich bestanden ($(words $(ERWARTET)) Programme)."
+
+erwartet-%: bin/%
+	@mkdir -p tests/erwartet
+	@tmp=$$(mktemp -d); (cd "$$tmp" && "$(CURDIR)/$<" </dev/null) >"tests/erwartet/$*.txt"; \
+	rc=$$?; rm -rf "$$tmp"; exit $$rc
+	@echo "tests/erwartet/$*.txt geschrieben -- Inhalt pruefen, bevor er Soll wird."
+
 clean:
 	rm -rf bin
 
-.PHONY: all clean test
+.PHONY: all clean test vergleich

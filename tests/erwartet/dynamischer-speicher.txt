@@ -1,0 +1,2 @@
+Feld (5 Elemente): 1 4 9 16 25 
+Feld (8 Elemente): 1 4 9 16 25 36 49 64 

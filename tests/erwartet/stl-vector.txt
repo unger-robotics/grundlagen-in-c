@@ -1,0 +1,3 @@
+Groesse: 5
+sortiert: 3 7 19 25 42
+19 gefunden an Index 2

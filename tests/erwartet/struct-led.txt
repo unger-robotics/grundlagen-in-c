@@ -1,0 +1,3 @@
+structs - Strukturen
+led1 1 1
+led2 2 0

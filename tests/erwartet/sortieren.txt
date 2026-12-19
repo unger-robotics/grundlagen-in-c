@@ -1,0 +1,3 @@
+Unsortiert:     5 2 9 1 7 3 
+Bubble-Sort:    1 2 3 5 7 9 
+Selection-Sort: 1 2 3 5 7 9 

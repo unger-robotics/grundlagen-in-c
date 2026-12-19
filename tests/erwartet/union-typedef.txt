@@ -1,0 +1,6 @@
+als int:   1078530011
+als float: 3.141593
+Bytes:     219 15 73 64
+Groesse der union: 4 Byte
+
+Person: Willi, 72 Jahre

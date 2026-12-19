@@ -1,0 +1,2 @@
+lokale-globale-Variablen
+var1 = 23, var2 = 22

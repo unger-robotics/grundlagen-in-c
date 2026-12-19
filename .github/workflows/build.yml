@@ -57,6 +57,11 @@ jobs:
             "$prog" </dev/null
           done
 
+      # Soll-Ist-Vergleich: Beispiele ohne Selbsttest gegen tests/erwartet/*.txt
+      # (Ausgabe Byte fuer Byte; array und zeiger geben Adressen aus und fehlen dort).
+      - name: Soll-Ist-Vergleich der Ausgaben
+        run: make vergleich
+
       # Stufe 3: Selbsttests unter AddressSanitizer + UBSan neu bauen und laufen
       # lassen -> faengt Speicherlecks / Use-after-free / undefiniertes Verhalten,
       # die ein reiner Wertvergleich nicht sieht.

@@ -1,0 +1,17 @@
+Datentypen
+         char =           8 bit
+     char_min =        -128
+     char_max =         127
+unsigned char =         255
+      int_min = -2147483648
+      int_max =  2147483647
+ unsigned int =  4294967295
+     long_min = -9223372036854775808
+     long_max = 9223372036854775807
+unsigned long = 18446744073709551615
+
+bits & bytes
+ 8 Bit =          256 =                  256 = 1 Byte
+16 Bit =        65536 =                65536 = 2 Bytes
+32 Bit =  4.29497e+09 =           4294967296 = 4 Bytes
+64 Bit =  1.84467e+19 = 18446744073709551616 = 8 Bytes
